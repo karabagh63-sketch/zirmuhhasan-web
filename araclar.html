@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+   <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X1YQNC4R3D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X1YQNC4R3D');
+</script> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasan KARABAĞ - Dijital Ziraat Asistanı</title>
+
+<link rel="icon" type="image/png" href="logo.png">
+
+<nav>
+        <div style="font-weight: bold;">ZİRMÜHHASAN</div>
+        <div>
+            <a href="index.html">Ana Sayfa</a>
+            
+    </nav>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    /* --- GENEL SAYFA TASARIMI --- */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background-color: #f0f2f5;
+        background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1920&auto=format&fit=crop');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        min-height: 100vh;
+    }
+
+    /* Arka plan karartma */
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(15, 23, 42, 0.8); /* Koyu lacivert filtre */
+        z-index: -1;
+        position: fixed;
+    }
+
+    /* Ana Konteyner */
+    .dashboard-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    /* Başlık Alanı */
+    .main-header {
+        text-align: center;
+        color: white;
+        margin-bottom: 40px;
+    }
+    .main-header h1 { margin: 0; font-size: 2.5rem; font-weight: 700; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    .main-header p { margin: 10px 0 0; opacity: 0.9; font-weight: 300; }
+    .main-header .badge {
+        background: #16a34a; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+    }
+
+    /* --- AKORDİYON (AÇILIR KAPANIR) MENÜ STİLLERİ --- */
+    .tool-wrapper {
+        margin-bottom: 20px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        background: rgba(255, 255, 255, 0.95);
+        transition: all 0.3s ease;
+    }
+
+    /* Buton Kısmı */
+    .tool-trigger {
+        width: 100%;
+        background: white;
+        border: none;
+        padding: 20px 25px;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #334155;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e2e8f0;
+        transition: background 0.3s;
+    }
+
+    .tool-trigger:hover { background: #f8fafc; color: #16a34a; }
+    .tool-trigger i { font-style: normal; font-size: 1.5rem; }
+    .tool-icon { margin-right: 15px; font-size: 1.4rem; vertical-align: middle; }
+
+    /* İçerik Kısmı (Gizli) */
+    .tool-content {
+        display: none; /* Varsayılan olarak kapalı */
+        padding: 25px;
+        background: #fff;
+        animation: slideDown 0.4s ease;
+    }
+
+    /* Aktif Durum */
+    .tool-wrapper.active .tool-content { display: block; }
+    .tool-wrapper.active .tool-trigger { background: #f1f5f9; color: #0f172a; border-bottom: 2px solid #16a34a; }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* İmza */
+    .main-footer {
+        text-align: center;
+        color: rgba(255,255,255,0.6);
+        margin-top: 50px;
+        font-size: 0.9rem;
+    }
+
+    /* --- ARAÇLARA ÖZEL CSS ÇAKIŞMA ÖNLEME --- */
+    /* Input ve Select genel düzenlemesi */
+    .tool-content input, .tool-content select {
+        box-sizing: border-box; 
+    }
+</style>
+
+<style>
+    .profit-btn {
+        width: 100%; padding: 14px; background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+        color: white; border: none; border-radius: 12px; font-size: 18px; cursor: pointer; margin-top: 15px;
+    }
+    .profit-result { margin-top: 25px; padding: 20px; background-color: #f8f9fa; border-radius: 12px; display: none; }
+    .p-row { display: flex; justify-content: space-between; margin-bottom: 12px; color: #555; }
+    .p-final { border-top: 2px dashed #ddd; margin-top: 15px; padding-top: 15px; font-weight: 700; font-size: 20px; color: #333; }
+    .profit-ok { color: #2e7d32; } .profit-loss { color: #c62828; }
+    .form-inp { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; margin-bottom: 15px; }
+</style>
+
+<style>
+    .gubre-box { background: #1e293b; padding: 20px; border-radius: 15px; color: #e2e8f0; font-family: 'Inter', sans-serif; }
+    .gubre-box h3 { color: #4ade80; text-align: center; margin-top: 0; }
+    .gubre-input { background: #0f172a; border: 1px solid #334155; color: white; padding: 10px; width: 100%; border-radius: 8px; margin-bottom: 10px; }
+    .gubre-btn { width: 100%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .el-row { display: flex; gap: 10px; margin-bottom: 15px; }
+    .el-col { flex: 1; text-align: center; }
+    .el-badge { font-size: 0.7rem; color: #000; padding: 2px 6px; border-radius: 4px; display: block; margin-bottom: 4px; font-weight: bold; }
+    .gubre-res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+    .gubre-res-box { background: rgba(0,0,0,0.3); padding: 10px; text-align: center; border-radius: 8px; }
+    .gubre-table { width: 100%; font-size: 0.85rem; margin-top: 15px; border-collapse: collapse; }
+    .gubre-table td, .gubre-table th { border-bottom: 1px solid #334155; padding: 8px; text-align: left; }
+</style>
+
+</head>
+<body>
+
+<div class="dashboard-container">
+    
+    <div class="main-header">
+        <span class="badge">Ziraat Mühendisliği</span>
+        <h1>Dijital Tarım Asistanı</h1>
+        <p>Geliştiren: Hasan KARABAĞ</p>
+    </div>
+
+    <div class="tool-wrapper" id="tool-1">
+        <button class="tool-trigger" onclick="toggleTool('tool-1')">
+            <span><span class="tool-icon">💰</span> Karlılık Analizi</span>
+            <i>▼</i>
+        </button>
+        <div class="tool-content">
+            <h3 style="color:#1b5e20; margin-top:0;">Tarlanızın Bereketi, Kazancınızın Neti</h3>
+            <label>Arazi Büyüklüğü (Dekar)</label>
+            <input type="text" id="area" class="form-inp" placeholder="Örn: 10">
+            
+            <label>Beklenen Verim (Kg/Dekar)</label>
+            <input type="text" id="yield" class="form-inp" placeholder="Örn: 400">
+
+            <label>Satış Fiyatı (TL/Kg)</label>
+            <input type="text" id="price" class="form-inp" placeholder="Örn: 25">
+
+            <label>Dekar Başına Toplam Gider (TL)</label>
+            <input type="text" id="totalCostInput" class="form-inp" placeholder="Gübre, Mazot, İşçilik...">
+
+            <button type="button" class="profit-btn" onclick="calculateProfit()">HESAPLA</button>
+
+            <div class="profit-result" id="resultBox">
+                <div class="p-row"><span>Toplam Ciro:</span><span id="totalRevenue">0 TL</span></div>
+                <div class="p-row"><span>Toplam Maliyet:</span><span id="totalCost" style="color:#c62828;">0 TL</span></div>
+                <div class="p-row p-final"><span>Net Kar/Zarar:</span><span id="netProfit">0 TL</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tool-wrapper" id="tool-2">
+        <button class="tool-trigger" onclick="toggleTool('tool-2')">
+            <span><span class="tool-icon">💧</span> Akıllı Sulama Robotu</span>
+            <i>▼</i>
+        </button>
+        <div class="tool-content">
+            <div style="background-color: #f0f9ff; border-left: 5px solid #0ea5e9; padding: 15px; margin-bottom: 20px;">
+                <strong style="color:#0369a1;">1. Bitki Su İhtiyacı (Günlük L):</strong>
+                <select id="slm_bitkiListesi" onchange="slm_suGetir()" class="form-inp">
+                    <option value="0">-- Listeden Seçiniz --</option>
+                    <option value="60">Ceviz (Yetişkin) - 60 L</option>
+                    <option value="50">Badem / Şeftali - 50 L</option>
+                    <option value="45">Narenciye - 45 L</option>
+                    <option value="30">Zeytin - 30 L</option>
+                    <option value="2">Domates (Fide) - 2 L</option>
+                    <option value="manuel">Diğer / Elle Gireceğim</option>
+                </select>
+                <input type="text" id="slm_gunlukIhtiyac" class="form-inp" placeholder="Manuel giriş için değer yazın">
+            </div>
+
+            <div style="background-color: #f0f9ff; border-left: 5px solid #0ea5e9; padding: 15px;">
+                <strong style="color:#0369a1;">2. Sistem Özellikleri</strong>
+                <div style="display:flex; gap:10px;">
+                    <div style="flex:1;">
+                        <label>Ağaç Başı Damlatıcı:</label>
+                        <input type="text" id="slm_damlaticiSayisi" value="2" class="form-inp">
+                    </div>
+                    <div style="flex:1;">
+                        <label>Damlatıcı Debisi (L/h):</label>
+                        <select id="slm_debiSecimi" class="form-inp">
+                            <option value="1.6">1.6 L/h</option>
+                            <option value="2">2.0 L/h</option>
+                            <option value="4" selected>4.0 L/h</option>
+                            <option value="8">8.0 L/h</option>
+                        </select>
+                    </div>
+                </div>
+                <label>Toplam Ağaç Sayısı (Opsiyonel):</label>
+                <input type="text" id="slm_agacSayisi" class="form-inp" placeholder="Pompa hesabı için">
+            </div>
+
+            <button onclick="slm_Hesapla()" class="profit-btn" style="background: #0ea5e9;">SÜREYİ HESAPLA</button>
+
+            <div id="slm_sonucAlani" style="display: none; margin-top: 20px; text-align: center;">
+                <div style="background: #0284c7; color: white; padding: 20px; border-radius: 10px;">
+                    <span>SİSTEMİN AÇIK KALACAĞI SÜRE</span>
+                    <div id="slm_sureSonuc" style="font-size:32px; font-weight:bold;">0 Saat</div>
+                </div>
+                <div id="slm_kapasiteAlani" style="margin-top:10px; padding:10px; border:1px solid #ddd; border-radius:8px; display:none;">
+                    <div>Toplam Su: <b id="slm_toplamSu">0</b></div>
+                    <div>Gerekli Pompa Debisi: <b id="slm_pompaDebisi">0</b></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tool-wrapper" id="tool-3">
+        <button class="tool-trigger" onclick="toggleTool('tool-3')">
+            <span><span class="tool-icon">📅</span> Meyve Aşılama Takvimi</span>
+            <i>▼</i>
+        </button>
+        <div class="tool-content">
+            <div style="background: #f7fee7; padding: 15px; border-left: 5px solid #84cc16; margin-bottom: 15px;">
+                <label style="font-weight:bold; color:#3f6212;">Hangi aydasınız?</label>
+                <select id="aySecimi" onchange="takvimiGetir()" class="form-inp" style="background:white;">
+                    <option value="0">-- Ay Seçiniz --</option>
+                    <option value="1">Ocak</option>
+                    <option value="2">Şubat</option>
+                    <option value="3">Mart</option>
+                    <option value="4">Nisan</option>
+                    <option value="5">Mayıs</option>
+                    <option value="6">Haziran</option>
+                    <option value="7">Temmuz</option>
+                    <option value="8">Ağustos</option>
+                    <option value="9">Eylül</option>
+                    <option value="10">Ekim</option>
+                    <option value="11">Kasım</option>
+                    <option value="12">Aralık</option>
+                </select>
+            </div>
+
+            <div id="sonucEkrani" style="display: none;">
+                <div id="durumKarti" style="padding: 15px; border-radius: 8px; color: white; text-align: center; margin-bottom:15px;">
+                    <h2 id="yontemBaslik" style="margin:0;"></h2>
+                    <span id="yontemAlt"></span>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div style="border:1px solid #ddd; padding:10px; border-radius:8px;">
+                        <strong style="color:#15803d;">🍏 Uygun Türler:</strong>
+                        <p id="turlerText" style="font-size:14px; margin:5px 0 0 0;"></p>
+                    </div>
+                    <div style="border:1px solid #ddd; padding:10px; border-radius:8px;">
+                        <strong style="color:#b45309;">🛠️ Teknik:</strong>
+                        <p id="teknikText" style="font-size:14px; margin:5px 0 0 0;"></p>
+                    </div>
+                </div>
+                <div style="margin-top:15px; background:#eff6ff; padding:10px; border-radius:6px; font-size:13px; color:#1e3a8a;">
+                    <strong>💡 Ziraat Mühendisi Notu:</strong> <span id="ipucuText"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tool-wrapper" id="tool-4">
+        <button class="tool-trigger" onclick="toggleTool('tool-4')">
+            <span><span class="tool-icon">🧪</span> Pro Gübre Hesaplayıcı</span>
+            <i>▼</i>
+        </button>
+        <div class="tool-content" style="padding:0;"> <div class="gubre-box">
+                <h3>AKILLI GÜBRELEME SİSTEMİ</h3>
+                <label>1. Hedef Bitki</label>
+                <select id="bitkiListesi" onchange="bitkiGetir()" class="gubre-input">
+                    <option value="bos">Seçiniz...</option>
+                    <option value="bugday_kuru">Buğday (Kuru)</option>
+                    <option value="misir_dane">Mısır (Dane)</option>
+                    <option value="pamuk">Pamuk</option>
+                    <option value="antep">Antepfıstığı</option>
+                    <option value="zeytin">Zeytin</option>
+                    <option value="domates">Domates</option>
+                    <option value="manuel">Manuel Giriş</option>
+                </select>
+
+                <div class="el-row">
+                    <div class="el-col"><span class="el-badge" style="background:#86efac;">AZOT (N)</span><input type="text" id="in_N" class="gubre-input" style="text-align:center;"></div>
+                    <div class="el-col"><span class="el-badge" style="background:#fca5a5;">FOSFOR (P)</span><input type="text" id="in_P" class="gubre-input" style="text-align:center;"></div>
+                    <div class="el-col"><span class="el-badge" style="background:#fdba74;">POTAS (K)</span><input type="text" id="in_K" class="gubre-input" style="text-align:center;"></div>
+                </div>
+
+                <label>2. Kullanılacak Gübre</label>
+                <select id="gubreListesi" onchange="gubreAyari()" class="gubre-input">
+                    <option value="0,0,0">Gübre Seçiniz...</option>
+                    <option value="46,0,0">Üre (%46 N)</option>
+                    <option value="26,0,0">CAN (%26 N)</option>
+                    <option value="33,0,0">Amonyum Nitrat (%33)</option>
+                    <option value="18,46,0">DAP (18-46-0)</option>
+                    <option value="20,20,0">20-20-0 Kompoze</option>
+                    <option value="15,15,15">15-15-15</option>
+                </select>
+
+                <div style="display:flex; gap:10px;">
+                    <div style="flex:1;"><label style="font-size:0.8rem;">Çuval (50kg) Fiyatı</label><input type="number" id="fiyat" class="gubre-input"></div>
+                    <div style="flex:1;"><label style="font-size:0.8rem;">Referans Element</label>
+                        <select id="referans" class="gubre-input">
+                            <option value="N">Azot (N)</option>
+                            <option value="P">Fosfor (P)</option>
+                            <option value="K">Potasyum (K)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="gubre-btn" onclick="hesaplaTamir()">ANALİZ ET & HESAPLA</button>
+
+                <div id="gubreSonuc" style="display:none;">
+                    <div class="gubre-res-grid">
+                        <div class="gubre-res-box"><small>DEKARA ATILACAK</small><br><b style="color:#4ade80; font-size:1.2rem;" id="out_miktar">0 kg</b></div>
+                        <div class="gubre-res-box"><small>DEKARA MALİYET</small><br><b style="color:#fbbf24; font-size:1.2rem;" id="out_maliyet">0 TL</b></div>
+                    </div>
+                    <table class="gubre-table">
+                        <tr><th>Element</th><th>İhtiyaç</th><th>Verilen</th><th>Durum</th></tr>
+                        <tr><td>Azot</td><td id="rn">-</td><td id="vn">-</td><td id="dn">-</td></tr>
+                        <tr><td>Fosfor</td><td id="rp">-</td><td id="vp">-</td><td id="dp">-</td></tr>
+                        <tr><td>Potas</td><td id="rk">-</td><td id="vk">-</td><td id="dk">-</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tool-wrapper" id="tool-5">
+        <button class="tool-trigger" onclick="toggleTool('tool-5')">
+            <span><span class="tool-icon">🍒</span> Bahçe Kurulum Asistanı</span>
+            <i>▼</i>
+        </button>
+        <div class="tool-content">
+            <div id="bahceHeader" style="background:#0f172a; color:white; padding:15px; border-radius:8px; text-align:center; margin-bottom:15px;">
+                <h3 style="margin:0;">Meyve Bahçesi Planlayıcı</h3>
+            </div>
+            
+            <div id="s1" class="slide-sec">
+                <label>1. Meyve Grubu:</label>
+                <select id="meyveGrubu" onchange="turleriGetir()" class="form-inp">
+                    <option value="0">-- Seçiniz --</option>
+                    <option value="sert_kabuklu">Sert Kabuklu (Ceviz, Badem...)</option>
+                    <option value="sert_cekirdekli">Sert Çekirdekli (Kayısı, Kiraz...)</option>
+                    <option value="yumusak_cekirdekli">Yumuşak Çekirdekli (Elma...)</option>
+                </select>
+                <div id="turSecimAlani" style="display:none;">
+                    <label>2. Spesifik Tür:</label>
+                    <select id="meyveTuru" class="form-inp"></select>
+                </div>
+                <button onclick="kontrolVeIleri(2)" class="profit-btn" style="background:#334155;">DEVAM ET ➤</button>
+            </div>
+
+            <div id="s2" class="slide-sec" style="display:none;">
+                <label>Rakım (Metre):</label>
+                <input type="number" id="rakim" class="form-inp">
+                <label>Don Riski Var mı?</label>
+                <select id="donRiski" class="form-inp">
+                    <option value="yok">Düşük Risk</option>
+                    <option value="var">Yüksek Risk</option>
+                </select>
+                <div style="display:flex; justify-content:space-between;">
+                    <button onclick="git(1)" class="profit-btn" style="width:45%; background:#ccc; color:#333;">Geri</button>
+                    <button onclick="kontrolVeIleri(3)" class="profit-btn" style="width:45%; background:#334155;">İleri</button>
+                </div>
+            </div>
+
+            <div id="s3" class="slide-sec" style="display:none;">
+                <label>Sulama İmkanı:</label>
+                <select id="sulama" class="form-inp">
+                    <option value="tam">Tam Sulama</option>
+                    <option value="kisitli">Kısıtlı</option>
+                    <option value="yok">Kuru Tarım</option>
+                </select>
+                <label>Toprak Yapısı:</label>
+                <select id="toprak" class="form-inp">
+                    <option value="tinli">Tınlı (İdeal)</option>
+                    <option value="agir">Ağır / Killi</option>
+                    <option value="kirecli">Kireçli</option>
+                </select>
+                <div style="display:flex; justify-content:space-between;">
+                    <button onclick="git(2)" class="profit-btn" style="width:45%; background:#ccc; color:#333;">Geri</button>
+                    <button onclick="analizYap()" class="profit-btn" style="width:45%; background:#16a34a;">ANALİZ ET</button>
+                </div>
+            </div>
+
+            <div id="s4" class="slide-sec" style="display:none;">
+                <div id="raporCiktisi" style="background:#f8fafc; padding:15px; border:1px solid #ddd; border-radius:8px;"></div>
+                <button onclick="basaDon()" class="profit-btn" style="background:#64748b;">🔄 Yeni Analiz</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="main-footer">
+        &copy; 2025 Ziraat Mühendisi Hasan KARABAĞ
+    </div>
+</div>
+
+<script>
+    /* --- MENU KONTROL SCRİPTİ --- */
+    function toggleTool(id) {
+        // Tüm açık araçları kapat
+        const tumAraclar = document.querySelectorAll('.tool-wrapper');
+        const tiklananArac = document.getElementById(id);
+        
+        // Eğer zaten açıksa kapat
+        if (tiklananArac.classList.contains('active')) {
+            tiklananArac.classList.remove('active');
+        } else {
+            // Değilse, diğerlerini kapatıp bunu aç
+            tumAraclar.forEach(div => div.classList.remove('active'));
+            tiklananArac.classList.add('active');
+        }
+    }
+
+    /* --- ARAÇ 1: KARLILIK FONKSİYONLARI --- */
+    function calculateProfit() {
+        function parseTR(val) {
+            if (!val) return 0;
+            let cleanVal = val.toString().replace(',', '.').replace(/[^0-9.]/g, '');
+            return parseFloat(cleanVal) || 0;
+        }
+        const area = parseTR(document.getElementById('area').value);
+        const yieldVal = parseTR(document.getElementById('yield').value);
+        const price = parseTR(document.getElementById('price').value);
+        const costPerDekar = parseTR(document.getElementById('totalCostInput').value);
+
+        if (area === 0) { alert("Lütfen arazi büyüklüğünü giriniz."); return; }
+
+        const totalRevenue = area * yieldVal * price;
+        const totalCost = area * costPerDekar;
+        const netProfit = totalRevenue - totalCost;
+        const formatter = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', minimumFractionDigits: 0 });
+
+        document.getElementById('totalRevenue').innerText = formatter.format(totalRevenue);
+        document.getElementById('totalCost').innerText = formatter.format(totalCost);
+        const profitElement = document.getElementById('netProfit');
+        profitElement.innerText = formatter.format(netProfit);
+        profitElement.className = netProfit >= 0 ? "profit-ok" : "profit-loss";
+        document.getElementById('resultBox').style.display = "block";
+    }
+
+    /* --- ARAÇ 2: SULAMA FONKSİYONLARI --- */
+    function slm_sayiYap(veri) {
+        if (!veri) return 0;
+        var temiz = veri.toString().replace(',', '.').trim();
+        var sonuc = parseFloat(temiz);
+        if (isNaN(sonuc)) return 0;
+        return sonuc;
+    }
+    function slm_suGetir() {
+        var liste = document.getElementById("slm_bitkiListesi");
+        var input = document.getElementById("slm_gunlukIhtiyac");
+        var val = liste.value;
+        if(val !== "manuel" && val !== "0") { input.value = val; } 
+        else if (val === "manuel") { input.value = ""; input.focus(); }
+    }
+    function slm_Hesapla() {
+        var ihtiyac = slm_sayiYap(document.getElementById("slm_gunlukIhtiyac").value);
+        var damlaticiAdet = slm_sayiYap(document.getElementById("slm_damlaticiSayisi").value);
+        var damlaticiDebi = slm_sayiYap(document.getElementById("slm_debiSecimi").value);
+        var agacSayisi = slm_sayiYap(document.getElementById("slm_agacSayisi").value);
+
+        if (ihtiyac <= 0 || damlaticiAdet <= 0 || damlaticiDebi <= 0) { alert("Lütfen değerleri giriniz"); return; }
+
+        var saatlikVerim = damlaticiAdet * damlaticiDebi;
+        var toplamDakika = (ihtiyac / saatlikVerim) * 60;
+        var saat = Math.floor(toplamDakika / 60);
+        var dakika = Math.round(toplamDakika % 60);
+        
+        var sureMetni = "";
+        if (saat > 0) sureMetni += saat + " Saat ";
+        if (dakika > 0) sureMetni += dakika + " Dakika";
+        if (sureMetni === "") sureMetni = "< 1 Dk";
+
+        document.getElementById("slm_sureSonuc").innerText = sureMetni;
+        document.getElementById("slm_sonucAlani").style.display = "block";
+        
+        var kapasiteDiv = document.getElementById("slm_kapasiteAlani");
+        if (agacSayisi > 0) {
+            var toplamSuTon = (ihtiyac * agacSayisi) / 1000;
+            var pompaTonSaat = (saatlikVerim * agacSayisi) / 1000;
+            document.getElementById("slm_toplamSu").innerText = toplamSuTon.toFixed(2) + " Ton";
+            document.getElementById("slm_pompaDebisi").innerText = pompaTonSaat.toFixed(2) + " Ton/Saat";
+            kapasiteDiv.style.display = "block";
+        } else { kapasiteDiv.style.display = "none"; }
+    }
+
+    /* --- ARAÇ 3: AŞILAMA FONKSİYONLARI --- */
+    const asilamaVerisi = {
+        "1": { baslik: "💤 Dinlenme Dönemi", renk: "#64748b", turler: "-", teknik: "Kalem Toplama.", ipucu: "Mart aşıları için kalem toplayıp buzdolabında saklayın." },
+        "2": { baslik: "✂️ Kalem Hazırlık", renk: "#475569", turler: "Badem, Erik (Güneyde).", teknik: "Yarma Aşı.", ipucu: "Ağaçlara su yürümeden hemen önce yapılmalı." },
+        "3": { baslik: "🪵 KALEM AŞI SEZONU", renk: "#16a34a", turler: "Tüm meyveler.", teknik: "Yarma, İngiliz Dilcikli.", ipucu: "En yoğun dönemdir. Anaç uyanık, kalem uykuda olmalı." },
+        "4": { baslik: "🪵 Kabuk Aşıları", renk: "#65a30d", turler: "Ceviz, İncir.", teknik: "Çoban, Kabuk Altı.", ipucu: "Ceviz için sıcaklık 25°C civarı olmalı." },
+        "5": { baslik: "🌱 Sürgün Göz", renk: "#84cc16", turler: "Gül, Narenciye.", teknik: "T-Göz.", ipucu: "Aşı hemen sürer." },
+        "6": { baslik: "🌱 Sürgün Göz (Aktif)", renk: "#16a34a", turler: "Şeftali, Kiraz.", teknik: "T-Göz, Yonga.", ipucu: "Kabuk çok rahat kalkar." },
+        "7": { baslik: "😴 Yaz Dönemi", renk: "#eab308", turler: "-", teknik: "-", ipucu: "Çok sıcakta aşı önerilmez." },
+        "8": { baslik: "💤 DURGUN GÖZ (Altın)", renk: "#ca8a04", turler: "Antepfıstığı, Ceviz, Tüm Meyveler.", teknik: "T-Göz, Ters-T.", ipucu: "Aşı tutar ama uyur. Baharda uyanır." },
+        "9": { baslik: "💤 Durgun Göz (Devam)", renk: "#d97706", turler: "Antep, Zeytin.", teknik: "T-Göz.", ipucu: "Antep için Ters-T önerilir." },
+        "10": { baslik: "🍂 Sezon Sonu", renk: "#b45309", turler: "Zeytin (Ilıman).", teknik: "Yama Göz.", ipucu: "Hava soğuyunca aşı tutmaz." },
+        "11": { baslik: "⛔ Kapalı Sezon", renk: "#78350f", turler: "-", teknik: "-", ipucu: "Aşı bağlarını gevşetin." },
+        "12": { baslik: "💤 Dinlenme", renk: "#64748b", turler: "-", teknik: "-", ipucu: "Alet bakımı yapın." }
+    };
+    function takvimiGetir() {
+        var ay = document.getElementById("aySecimi").value;
+        var kutu = document.getElementById("sonucEkrani");
+        if (ay === "0") { kutu.style.display = "none"; return; }
+        var veri = asilamaVerisi[ay];
+        document.getElementById("yontemBaslik").innerText = veri.baslik;
+        document.getElementById("durumKarti").style.backgroundColor = veri.renk;
+        document.getElementById("turlerText").innerText = veri.turler;
+        document.getElementById("teknikText").innerText = veri.teknik;
+        document.getElementById("ipucuText").innerText = veri.ipucu;
+        kutu.style.display = "block";
+    }
+
+    /* --- ARAÇ 4: GÜBRE FONKSİYONLARI --- */
+    var bitkilerDB = {
+        "bugday_kuru": [14, 6, 0], "misir_dane": [24, 10, 10], "pamuk": [18, 8, 5], 
+        "antep": [12, 8, 8], "zeytin": [12, 5, 10], "domates": [25, 10, 25]
+    };
+    function g_sayiYap(v) { return parseFloat(v.toString().replace(',', '.')) || 0; }
+    function bitkiGetir() {
+        var s = document.getElementById("bitkiListesi").value;
+        if(bitkilerDB[s]) {
+            document.getElementById("in_N").value = bitkilerDB[s][0];
+            document.getElementById("in_P").value = bitkilerDB[s][1];
+            document.getElementById("in_K").value = bitkilerDB[s][2];
+        } else if (s==="manuel") {
+            document.getElementById("in_N").value = ""; document.getElementById("in_P").value = ""; document.getElementById("in_K").value = "";
+        }
+    }
+    function gubreAyari() {
+        var g = document.getElementById("gubreListesi").value;
+        var r = document.getElementById("referans");
+        if (g.startsWith("18,46")) r.value = "P";
+        else if (g.startsWith("15,15")) r.value = "N"; // Standart
+        else r.value = "N";
+    }
+    function hesaplaTamir() {
+        try {
+            var nI = g_sayiYap(document.getElementById("in_N").value);
+            var pI = g_sayiYap(document.getElementById("in_P").value);
+            var kI = g_sayiYap(document.getElementById("in_K").value);
+            var fiyat = g_sayiYap(document.getElementById("fiyat").value);
+            var gDeger = document.getElementById("gubreListesi").value;
+            if (gDeger === "0,0,0") { alert("Gübre seçin!"); return; }
+            
+            var p = gDeger.split(",");
+            var gN = parseFloat(p[0]), gP = parseFloat(p[1]), gK = parseFloat(p[2]);
+            var ref = document.getElementById("referans").value;
+            var hIhtiyac = (ref==="N")?nI : (ref==="P")?pI : kI;
+            var hIcerik = (ref==="N")?gN : (ref==="P")?gP : gK;
+            
+            if(hIcerik===0) { alert("Seçilen gübrede referans element yok!"); return; }
+            
+            var miktar = (hIhtiyac * 100) / hIcerik;
+            var maliyet = (miktar * fiyat) / 50;
+            
+            document.getElementById("out_miktar").innerText = miktar.toFixed(1) + " kg";
+            document.getElementById("out_maliyet").innerText = maliyet.toFixed(2) + " TL";
+            
+            tabloSatir("n", nI, (miktar*gN)/100);
+            tabloSatir("p", pI, (miktar*gP)/100);
+            tabloSatir("k", kI, (miktar*gK)/100);
+            document.getElementById("gubreSonuc").style.display = "block";
+        } catch(e) { alert("Hata"); }
+    }
+    function tabloSatir(kod, gerek, verilen) {
+        document.getElementById("r"+kod).innerText = gerek;
+        document.getElementById("v"+kod).innerText = verilen.toFixed(1);
+        var f = verilen - gerek;
+        var d = document.getElementById("d"+kod);
+        if(Math.abs(f)<0.5) d.innerHTML="<span style='color:#4ade80'>✔</span>";
+        else if(f>0) d.innerHTML="<span style='color:#fbbf24'>+"+f.toFixed(1)+"</span>";
+        else d.innerHTML="<span style='color:#f87171'>"+f.toFixed(1)+"</span>";
+    }
+
+    /* --- ARAÇ 5: BAHÇE PLANLAYICI FONKSİYONLARI --- */
+    const bahceDB = {
+        "sert_kabuklu": { renk: "#78350f", turler: {"ceviz":"Ceviz", "badem":"Badem", "fistik":"Antepfıstığı"} },
+        "sert_cekirdekli": { renk: "#b91c1c", turler: {"kayisi":"Kayısı", "kiraz":"Kiraz", "seftali":"Şeftali"} },
+        "yumusak_cekirdekli": { renk: "#15803d", turler: {"elma":"Elma", "armut":"Armut"} }
+    };
+    function turleriGetir() {
+        var g = document.getElementById("meyveGrubu").value;
+        var tS = document.getElementById("meyveTuru");
+        tS.innerHTML = "";
+        if(g!=="0") {
+            var l = bahceDB[g].turler;
+            var r = bahceDB[g].renk;
+            document.getElementById("bahceHeader").style.background = r;
+            for(var k in l) { var o=document.createElement("option"); o.value=k; o.innerHTML=l[k]; tS.appendChild(o); }
+            document.getElementById("turSecimAlani").style.display="block";
+        }
+    }
+    function git(n) {
+        for(let i=1;i<=4;i++) document.getElementById("s"+i).style.display="none";
+        document.getElementById("s"+n).style.display="block";
+    }
+    function kontrolVeIleri(n) {
+        if(n===2 && document.getElementById("meyveGrubu").value==="0") return;
+        if(n===3 && document.getElementById("rakim").value==="") { alert("Rakım giriniz."); return; }
+        git(n);
+    }
+    function basaDon() { document.getElementById("rakim").value=""; git(1); }
+    function analizYap() {
+        var t = document.getElementById("meyveTuru").value;
+        var r = parseInt(document.getElementById("rakim").value);
+        var d = document.getElementById("donRiski").value;
+        var s = document.getElementById("sulama").value;
+        var tp = document.getElementById("toprak").value;
+        
+        var msg="✅ UYGUN", dty="Şartlar iyi görünüyor.", oneri="";
+        
+        if(d==="var" && (t==="kayisi"||t==="badem")) { msg="⚠️ RİSKLİ"; dty="Erken çiçeklenmede don riski yüksek."; }
+        else if(s==="yok" && (t==="elma"||t==="kiraz")) { msg="⛔ ÖNERİLMEZ"; dty="Bu türler susuz olmaz."; }
+        else if(tp==="agir" && (t==="kayisi"||t==="badem")) { msg="⚠️ KÖK ÇÜRÜKLÜĞÜ"; dty="Ağır toprakta kök hastalığı riski."; }
+        
+        if(t==="ceviz") oneri = r>1200 ? "Fernor (Geç yapraklanan)" : "Chandler (Verimli)";
+        else if(t==="badem") oneri = "Ferragnes & Ferraduel (Geç çiçeklenen)";
+        else if(t==="fistik") oneri = s==="tam" ? "UCB1 Anacı" : "Buttum Anacı";
+        else oneri = "İlçe Tarım'dan detaylı toprak analizi isteyiniz.";
+
+        var html = `<div style="padding:10px; border-bottom:1px solid #ddd;"><strong>DURUM:</strong> ${msg}<br><small>${dty}</small></div>
+                    <div style="padding:10px;"><strong>TAVSİYE:</strong> ${oneri}</div>`;
+        document.getElementById("raporCiktisi").innerHTML = html;
+        git(4);
+    }
+    
+</script>
+    
+
+</body>
+</html>
